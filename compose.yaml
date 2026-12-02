@@ -141,6 +141,7 @@ services:
       - ./data/logs:/app/logs
       #- ./jwtRS256.key:/app/jwtRS256.key:ro
       #- ./jwtRS256.key.pub:/app/jwtRS256.key.pub:ro
+      - ./cloudfront.rsa.private.pem:/app/cloudfront.rsa.private.pem:ro
       - ./jwt.es256.private.pem:/app/jwt.es256.private.pem:ro
       - ./jwt.es256.public.pem:/app/jwt.es256.public.pem:ro
       - ./auth0.key.pub:/app/auth0.key.pub:ro
