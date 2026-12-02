@@ -83,13 +83,13 @@ COPY --chmod=755 bin/ /app/bin/
 # https://stackoverflow.com/questions/52969195/docker-container-running-golang-http-client-getting-error-certificate-signed-by
 COPY --from=build-stage /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
 
-COPY --from=build-stage /app/edb-server ./edb-server
+COPY --from=build-stage /app/go-edb-server/edb-server ./edb-server
 
 # aux files needed by app
 # COPY --from=build-stage /app/templates/ /templates
 # COPY --from=build-stage /app/consts.env /
-COPY --from=build-stage /app/config/ /app/config/
-COPY --from=build-stage /app/version.json ./version.json
+COPY --from=build-stage /app/go-edb-server/config/ /app/config/
+COPY --from=build-stage /app/go-edb-server/version.json ./version.json
 #COPY --from=build-stage /app/config/access-rules.json config/access-rules.json
 #COPY --from=build-stage /app/config/app.yaml config/app.yaml
 
