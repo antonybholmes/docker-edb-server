@@ -54,11 +54,13 @@ git clone git@github.com:antonybholmes/go-cytobands.git && \
 git clone git@github.com:antonybholmes/go-hubs.git && \ 
 git clone git@github.com:antonybholmes/go-scrna.git
 
+WORKDIR /app/go-edb-server
+
 RUN go mod tidy
 
 # build statically so runs without dependencies
 #RUN CGO_ENABLED=1 GOOS=linux BUILD=production go build --tags "fts5" -o edbserver
-RUN GIN_MODE=release CGO_ENABLED=1 GOOS=linux BUILD=production go build --tags "fts5" -o edb-server
+RUN GIN_MODE=release CGO_ENABLED=1 GOGC=20 GOMAXPROCS=2 CGO_ENABLED=1 GOOS=linux BUILD=production APP_ENV=production go build --tags "fts5" -o edb-server
 
 
 # move app into smaller alpine image using debian bookworm stable
@@ -87,6 +89,7 @@ COPY --from=build-stage /app/edb-server ./edb-server
 # aux files needed by app
 # COPY --from=build-stage /app/templates/ /templates
 # COPY --from=build-stage /app/consts.env /
+COPY --from=build-stage /app/config/ /app/config/
 COPY --from=build-stage /app/version.json ./version.json
 #COPY --from=build-stage /app/config/access-rules.json config/access-rules.json
 #COPY --from=build-stage /app/config/app.yaml config/app.yaml
