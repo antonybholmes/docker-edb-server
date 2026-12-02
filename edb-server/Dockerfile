@@ -104,5 +104,6 @@ COPY --from=build-stage /app/go-edb-server/version.json ./version.json
 # default port
 EXPOSE 8080
 
-# CMD ["./edb-server"]
-CMD GIN_MODE=release BUILD=production ./edb-server
+ENV BUILD=production
+ENV APP_ENV=production
+CMD ["./edb-server"]
