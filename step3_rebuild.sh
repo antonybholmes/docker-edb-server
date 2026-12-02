@@ -53,10 +53,10 @@ docker compose up -d --no-deps --build edb-server
 # start nginx after rebuilding edb-server
 docker compose up -d --no-deps --build nginx
 
-docker compose up -d --no-deps --build otel-collector
+#docker compose up -d --no-deps --build otel-collector
 
-docker compose up -d --no-deps --build prometheus
+#docker compose up -d --no-deps --build prometheus
 
-docker compose up -d --no-deps --build grafana
+#docker compose up -d --no-deps --build grafana
 
 
