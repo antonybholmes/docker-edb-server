@@ -50,6 +50,9 @@ set +o allexport
 # Start only the specified service(s) without starting dependent services
 docker compose up -d --no-deps --build edb-server
 
+#docker compose build --no-cache edb-server && docker compose up -d --no-deps --force-recreate edb-server
+ 
+
 # start nginx after rebuilding edb-server
 docker compose up -d --no-deps --build nginx
 
