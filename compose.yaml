@@ -138,7 +138,7 @@ services:
       - "8080:8080"
     volumes:
       #- ./bin:/app/bin:ro
-      - ./config:/app/config:ro
+      #- ./config:/app/config:ro
       - ./data:/app/data
       - ./data/logs:/app/logs
       #- ./jwtRS256.key:/app/jwtRS256.key:ro
