@@ -36,7 +36,6 @@ RUN mkdir -p /root/.ssh && \
 # get the repositories we need
 RUN --mount=type=ssh \
 git clone git@github.com:antonybholmes/go-edb-server.git && \
-git clone git@github.com:antonybholmes/go-edb-mail-server.git && \
 git clone git@github.com:antonybholmes/go-mail.git && \
 git clone git@github.com:antonybholmes/go-jobs.git && \
 git clone git@github.com:antonybholmes/go-dna.git && \

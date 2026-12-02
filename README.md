@@ -2,6 +2,52 @@
 
 Contains the Dockerfiles and scripts to start the EDB server app.
 
+# Install prerequisites and add Docker's official GPG key
+
+sudo apt update
+sudo apt install ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+# Add the repository to Apt sources:
+
+sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
+Types: deb
+URIs: https://download.docker.com/linux/ubuntu
+Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
+Components: stable
+Architectures: $(dpkg --print-architecture)
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+
+# Install Docker Engine, CLI, Containerd, and Docker Compose
+
+sudo apt-get update
+sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+
+sudo systemctl status docker
+sudo systemctl start docker
+
+sudo groupadd docker
+sudo usermod -aG docker $USER
+docker run hello-world
+
+### Make key for github
+
+ssh-keygen -t ed25519 -C "antony@antonyholmes.dev"
+cat ~/.ssh/id_ed25519.pub
+
+# fix ssh socket
+
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
+ssh-add -l
+
+## install repo
+
+git clone git@github.com:antonybholmes/docker-edb-server.git
+
 ## Setup
 
 1. Run `step3_rebuild.sh` to create both the app and the nginx proxy docker images and start them. `compose.yaml` contains the docker compose details needed to build the separate images.
