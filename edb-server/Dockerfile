@@ -62,7 +62,7 @@ RUN go mod tidy
 
 # build statically so runs without dependencies
 #RUN CGO_ENABLED=1 GOOS=linux BUILD=production go build --tags "fts5" -o edbserver
-RUN GIN_MODE=release CGO_ENABLED=1 GOGC=20 GOMAXPROCS=${BUILD_PROCS} CGO_ENABLED=1 GOOS=linux go build --tags "fts5" -o edb-server
+RUN CGO_ENABLED=1 GOGC=20 GOMAXPROCS=${BUILD_PROCS} CGO_ENABLED=1 GOOS=linux go build --tags "fts5" -o edb-server
 
 
 # move app into smaller alpine image using debian bookworm stable
