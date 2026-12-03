@@ -1,5 +1,7 @@
 FROM golang:1.27.4-trixie AS build-stage
 
+ARG BUILD_PROCS
+
 # RUN apk update
 # RUN apk add -U --no-cache ca-certificates && update-ca-certificates
 
@@ -60,7 +62,7 @@ RUN go mod tidy
 
 # build statically so runs without dependencies
 #RUN CGO_ENABLED=1 GOOS=linux BUILD=production go build --tags "fts5" -o edbserver
-RUN GIN_MODE=release CGO_ENABLED=1 GOGC=20 GOMAXPROCS=2 CGO_ENABLED=1 GOOS=linux BUILD=production APP_ENV=production go build --tags "fts5" -o edb-server
+RUN GIN_MODE=release CGO_ENABLED=1 GOGC=20 GOMAXPROCS=${BUILD_PROCS} CGO_ENABLED=1 GOOS=linux go build --tags "fts5" -o edb-server
 
 
 # move app into smaller alpine image using debian bookworm stable

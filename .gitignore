@@ -53,3 +53,5 @@ go-sys
 tests.sh
 
 src
+
+bin/

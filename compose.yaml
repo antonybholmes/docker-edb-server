@@ -124,6 +124,9 @@ services:
       - dev
     build:
       context: .
+      args:
+        # Number of build processes to use
+        - BUILD_PROCS=${BUILD_PROCS:-2}
       ssh:
         - default
       dockerfile: edb-server/Dockerfile
