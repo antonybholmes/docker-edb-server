@@ -1,5 +1,6 @@
-#mkdir ../data/kafka
-#sudo chown 1001:1001 ../data/kafka
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
+ssh-add -l
 
 #docker-compose down
 #docker image rm docker-rust-edb-api-web

@@ -1,3 +1,7 @@
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
+ssh-add -l
+
 set -o allexport
 source .env
 set +o allexport
