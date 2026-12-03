@@ -1,5 +1,15 @@
 # docker-edb-server
 
+1. lsblk
+2. sudo mkfs.xfs /dev/nvme1n1
+3. sudo mkdir -p /data
+4. sudo mount -t xfs /dev/nvme1n1 /data
+
+### Load in fstab
+
+UUID=$(sudo blkid -s UUID -o value /dev/nvme1n1)
+echo "UUID=$UUID /data xfs defaults,nofail 0 2" | sudo tee -a /etc/fstab
+
 Contains the Dockerfiles and scripts to start the EDB server app.
 
 # Install prerequisites and add Docker's official GPG key
@@ -47,6 +57,9 @@ ssh-add -l
 ## install repo
 
 git clone git@github.com:antonybholmes/docker-edb-server.git
+
+cd docker-edb-server
+ln -s /data data
 
 ## Setup
 
