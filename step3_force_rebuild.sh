@@ -50,6 +50,11 @@ set +o allexport
 # Start only the specified service(s) without starting dependent services
 #docker compose up -d --no-deps --build edb-server
 
+# if we need to test db as well
+# docker compose up -d --no-deps --build edb-db
+
+
+
 # force complete rebuild which is needed if there are changes in the Dockerfile or git repositories
 docker compose build --no-cache edb-server && docker compose up -d --no-deps --force-recreate edb-server
  

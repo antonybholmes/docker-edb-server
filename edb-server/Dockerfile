@@ -61,7 +61,6 @@ WORKDIR /app/go-edb-server
 RUN go mod tidy
 
 # build statically so runs without dependencies
-#RUN CGO_ENABLED=1 GOOS=linux BUILD=production go build --tags "fts5" -o edbserver
 RUN CGO_ENABLED=1 GOGC=20 GOMAXPROCS=${BUILD_PROCS} CGO_ENABLED=1 GOOS=linux go build --tags "fts5" -o edb-server
 
 
@@ -108,6 +107,6 @@ COPY --from=build-stage /app/go-edb-server/version.json ./version.json
 # default port
 EXPOSE 8080
 
-ENV BUILD=production
-ENV APP_ENV=production
+# ENV BUILD=production
+# ENV APP_ENV=production
 CMD ["./edb-server"]
