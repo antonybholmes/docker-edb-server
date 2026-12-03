@@ -89,7 +89,8 @@ COPY --from=build-stage /app/go-edb-server/edb-server ./edb-server
 # aux files needed by app
 # COPY --from=build-stage /app/templates/ /templates
 # COPY --from=build-stage /app/consts.env /
-COPY --from=build-stage /app/go-edb-server/config/ ./config/
+COPY --from=build-stage /app/go-edb-server/config.yaml ./config.yaml
+COPY --from=build-stage /app/go-edb-server/access-rules.json ./access-rules.json
 COPY --from=build-stage /app/go-edb-server/version.json ./version.json
 #COPY --from=build-stage /app/config/access-rules.json config/access-rules.json
 #COPY --from=build-stage /app/config/app.yaml config/app.yaml
