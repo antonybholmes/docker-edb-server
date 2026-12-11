@@ -149,9 +149,12 @@ services:
       - ./jwt.es256.public.pem:/app/jwt.es256.public.pem:ro
       - ./auth0.key.pub:/app/auth0.key.pub:ro
       - ./clerk.key.pem:/app/clerk.key.pem:ro
+    networks:
+      - backend
 
   nginx:
     container_name: nginx
+    network_mode: host
     profiles:
       - prod
       - dev
@@ -159,7 +162,10 @@ services:
       context: .
       dockerfile: nginx/Dockerfile
     ports:
-      - "80:80"
+      - "127.0.0.1:80:80"
+    # networks:
+    #   - frontend
+    #   - backend
 
   edb-db:
     image: postgres:18.7-trixie
@@ -175,6 +181,8 @@ services:
     volumes:
       - ./data/postgres:/var/lib/postgresql
       - ./postgresql.conf:/etc/postgresql/postgresql.conf:ro
+    networks:
+      - backend
   pgadmin4:
     image: dpage/pgadmin4:latest
     container_name: pgadmin4
@@ -186,6 +194,8 @@ services:
       - "127.0.0.1:5434:80"
     volumes:
       - ./data/pgadmin:/var/lib/pgadmin
+    networks:
+      - backend
 
   otel-collector:
     container_name: otel
@@ -223,9 +233,12 @@ services:
       - prometheus
     volumes:
       - ./data/grafana:/var/lib/grafana
+networks:
+  frontend:
+  backend:
 volumes:
-  pg-data:
+  # pg-data:
   pgadmin-data:
-  # grafana-data:
+  grafana-data:
   prometheus-data:
   # logs:
