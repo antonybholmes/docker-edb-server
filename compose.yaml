@@ -130,9 +130,11 @@ services:
       ssh:
         - default
       dockerfile: edb-server/Dockerfile
+    mem_limit: 2g
     environment:
       APP_ENV: production
       DEBUG: "false"
+      AUTOMEMLIMIT: 0.80 # Sets GOMEMLIMIT to ~435MiB (80% of 512m)
     # https://vsupalov.com/docker-arg-env-variable-guide/
     env_file:
       - ./.env
@@ -161,6 +163,7 @@ services:
     build:
       context: .
       dockerfile: nginx/Dockerfile
+    mem_limit: 256m
     ports:
       - "127.0.0.1:80:80"
     # networks:
