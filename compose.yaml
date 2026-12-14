@@ -134,6 +134,8 @@ services:
     environment:
       APP_ENV: production
       DEBUG: "false"
+      # Memory limit for go app so it does not exceed the specified limit
+      # and crash docker
       AUTOMEMLIMIT: 0.80 # Sets GOMEMLIMIT to ~435MiB (80% of 512m)
     # https://vsupalov.com/docker-arg-env-variable-guide/
     env_file:
