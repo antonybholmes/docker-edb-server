@@ -132,7 +132,7 @@ services:
       dockerfile: edb-server/Dockerfile
     mem_limit: 2g
     environment:
-      APP_ENV: production
+      APP_ENV: dev
       DEBUG: "false"
       # Memory limit for go app so it does not exceed the specified limit
       # and crash docker
