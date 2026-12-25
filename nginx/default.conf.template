@@ -1,7 +1,3 @@
-events {
-    worker_connections 1024;
-}
-
 http {
     log_format debug_headers '$remote_addr - "$request" $status '
                              'XFF="$http_x_forwarded_for" '
