@@ -34,9 +34,9 @@ http {
         # Verify the origin using a secret token passed in the X-Origin-Verify header.
         # If the token does not match, return a 403 Forbidden response. API Gateway will 
         # add this header to the request for verification purposes.
-        if ($http_x_origin_verify != "${ORIGIN_VERIFY_SECRET}") {
-            return 403;
-        }
+        #if ($http_x_origin_verify != "${ORIGIN_VERIFY_SECRET}") {
+        #    return 403;
+        #}
 
         location / {
             # nginx is running in host network mode, 
