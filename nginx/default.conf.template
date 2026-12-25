@@ -1,68 +1,67 @@
-http {
-    log_format debug_headers '$remote_addr - "$request" $status '
-                             'XFF="$http_x_forwarded_for" '
-                             'CF_IP="$http_cloudfront_viewer_address" '
-                             'RealIP="$http_x_real_ip"';
+ 
+log_format debug_headers '$remote_addr - "$request" $status '
+                            'XFF="$http_x_forwarded_for" '
+                            'CF_IP="$http_cloudfront_viewer_address" '
+                            'RealIP="$http_x_real_ip"';
 
-    access_log /var/log/nginx/access.log debug_headers;
+access_log /var/log/nginx/access.log debug_headers;
 
-    # Cloudfront inserts user IP with a port, so we need to clean it up to get the actual IP address.
-    # which we map into the variable $cf_clean_ip. We can then inject that into the headers for the backend server.
-    map $http_cloudfront_viewer_address $cf_clean_ip {
-        ~^\[(?<ip>[^\]]+)\]:[0-9]+$ $ip;
-        ~^(?<ip>[^:]+):[0-9]+$       $ip;
-        default                      $remote_addr;
-    }
+# Cloudfront inserts user IP with a port, so we need to clean it up to get the actual IP address.
+# which we map into the variable $cf_clean_ip. We can then inject that into the headers for the backend server.
+map $http_cloudfront_viewer_address $cf_clean_ip {
+    ~^\[(?<ip>[^\]]+)\]:[0-9]+$ $ip;
+    ~^(?<ip>[^:]+):[0-9]+$       $ip;
+    default                      $remote_addr;
+}
 
-    server {
-        # gzip on;
-        # gzip_vary on;
-        # gzip_proxied any;
-        # gzip_comp_level 5;
-        # gzip_min_length 1024;
-        # gzip_types
-        #     application/json
-        #     text/plain
-        #     text/xml
-        #     application/xml;
+server {
+    # gzip on;
+    # gzip_vary on;
+    # gzip_proxied any;
+    # gzip_comp_level 5;
+    # gzip_min_length 1024;
+    # gzip_types
+    #     application/json
+    #     text/plain
+    #     text/xml
+    #     application/xml;
 
-        # need to increase this for loading excel files
-        client_max_body_size 100M;
-        listen 80;
-        #listen [::]:80;
+    # need to increase this for loading excel files
+    client_max_body_size 100M;
+    listen 80;
+    #listen [::]:80;
 
-        # Verify the origin using a secret token passed in the X-Origin-Verify header.
-        # If the token does not match, return a 403 Forbidden response. API Gateway will 
-        # add this header to the request for verification purposes.
-        #if ($http_x_origin_verify != "${ORIGIN_VERIFY_SECRET}") {
-        #    return 403;
-        #}
+    # Verify the origin using a secret token passed in the X-Origin-Verify header.
+    # If the token does not match, return a 403 Forbidden response. API Gateway will 
+    # add this header to the request for verification purposes.
+    #if ($http_x_origin_verify != "${ORIGIN_VERIFY_SECRET}") {
+    #    return 403;
+    #}
 
-        location / {
-            # nginx is running in host network mode, 
-            # so we can access edb-server via localhost
-            # This mode is so we can capture real client IP addresses 
-            # in the headers.
-            proxy_pass http://127.0.0.1:8080;
+    location / {
+        # nginx is running in host network mode, 
+        # so we can access edb-server via localhost
+        # This mode is so we can capture real client IP addresses 
+        # in the headers.
+        proxy_pass http://127.0.0.1:8080;
 
-            # Host: Passes the original request host.
-            proxy_set_header Host $host;
+        # Host: Passes the original request host.
+        proxy_set_header Host $host;
 
-            # X-Forwarded-For: Passes the client's IP address through the proxy chain.
-            # We set it to the cleaned CloudFront IP since nginx is running behind CloudFront 
-            # and the original IP includes a port. Nginx is annoying because its default is
-            # to pick the local address instead of the real client IP so we have to mess
-            # about forcing it to use the real IP
-            proxy_set_header X-Real-IP $cf_clean_ip;
-            proxy_set_header X-Forwarded-For $cf_clean_ip;
-            
-            # X-Real-IP: Passes the client's IP address.
-            #proxy_set_header X-Real-IP $remote_addr;
-            # X-Forwarded-For: Passes the client's IP address through the proxy chain.
-            #proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-            
-            # X-Forwarded-Proto: Passes the original request protocol (http or https).
-            proxy_set_header X-Forwarded-Proto $scheme;
-        }
+        # X-Forwarded-For: Passes the client's IP address through the proxy chain.
+        # We set it to the cleaned CloudFront IP since nginx is running behind CloudFront 
+        # and the original IP includes a port. Nginx is annoying because its default is
+        # to pick the local address instead of the real client IP so we have to mess
+        # about forcing it to use the real IP
+        proxy_set_header X-Real-IP $cf_clean_ip;
+        proxy_set_header X-Forwarded-For $cf_clean_ip;
+        
+        # X-Real-IP: Passes the client's IP address.
+        #proxy_set_header X-Real-IP $remote_addr;
+        # X-Forwarded-For: Passes the client's IP address through the proxy chain.
+        #proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        
+        # X-Forwarded-Proto: Passes the original request protocol (http or https).
+        proxy_set_header X-Forwarded-Proto $scheme;
     }
 }
