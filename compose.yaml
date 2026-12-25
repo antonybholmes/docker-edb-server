@@ -162,6 +162,8 @@ services:
     profiles:
       - prod
       - dev
+    env_file:
+      - ./.env
     build:
       context: .
       dockerfile: nginx/Dockerfile
@@ -178,7 +180,8 @@ services:
     profiles:
       - prod
       - dev
-    env_file: .env
+    env_file:
+      - ./.env
     ports:
       - "5432:5432"
     shm_size: 256mb
@@ -194,7 +197,8 @@ services:
     profiles:
       - prod
       - dev
-    env_file: .env
+    env_file:
+      - ./.env
     ports:
       - "127.0.0.1:5434:80"
     volumes:
