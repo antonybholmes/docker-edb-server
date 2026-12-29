@@ -58,7 +58,7 @@ set +o allexport
 
 # force complete rebuild which is needed if there are changes in the Dockerfile or git repositories
 docker compose build --no-cache edb-server && docker compose up -d --no-deps --force-recreate edb-server
- 
+docker compose build --no-cache edb-module-service && docker compose up -d --no-deps --force-recreate edb-module-service
 
 # start nginx after rebuilding edb-server
 docker compose up -d --no-deps --build nginx
