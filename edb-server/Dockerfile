@@ -42,19 +42,7 @@ git clone git@github.com:antonybholmes/go-users.git && \
 git clone git@github.com:antonybholmes/go-web.git && \
 git clone git@github.com:antonybholmes/go-mail.git && \
 git clone git@github.com:antonybholmes/go-jobs.git && \
-git clone git@github.com:antonybholmes/go-dna.git && \
-git clone git@github.com:antonybholmes/go-genome.git && \
-git clone git@github.com:antonybholmes/go-sys.git && \
-git clone git@github.com:antonybholmes/go-wgs.git && \
-git clone git@github.com:antonybholmes/go-geneconv.git && \
-git clone git@github.com:antonybholmes/go-pathway.git && \
-git clone git@github.com:antonybholmes/go-motifs.git && \
-git clone git@github.com:antonybholmes/go-gex.git && \
-git clone git@github.com:antonybholmes/go-seqs.git && \
-git clone git@github.com:antonybholmes/go-beds.git && \
-git clone git@github.com:antonybholmes/go-cytobands.git && \
-git clone git@github.com:antonybholmes/go-hubs.git && \ 
-git clone git@github.com:antonybholmes/go-scrna.git
+git clone git@github.com:antonybholmes/go-sys.git
 
 WORKDIR /app/go-edb-server
 

@@ -27,6 +27,8 @@ set +o allexport
 # start mail service
 #docker-compose up -d --no-cache --no-deps --build edb-mail-server
 docker restart edb-mail-server
+
+docker restart edb-module-services
  
 # Start only the specified service(s) without starting dependent services
 docker restart edb-server

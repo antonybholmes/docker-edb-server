@@ -43,7 +43,7 @@ RUN go mod tidy
 
 # build statically so runs without dependencies
 RUN CGO_ENABLED=1 GOGC=20 GOMAXPROCS=${BUILD_PROCS} CGO_ENABLED=1 GOOS=linux \
-    go build --tags "fts5" --tags="go_json" --ldflags="-s -w" -o edb-server
+    go build --tags "fts5" --tags="go_json" --ldflags="-s -w" -o edb-module-service
 
 
 # move app into smaller alpine image using debian bookworm stable
